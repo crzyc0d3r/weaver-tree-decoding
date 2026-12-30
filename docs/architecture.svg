@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="944" viewBox="0 0 960 944" role="img" aria-labelledby="title desc">
+  <title id="title">A three-position draft tree for a Python function</title>
+  <desc id="desc">After def, one draft call proposes four candidates per position. A causal adapter keeps three paths per level. A target pass verifies all nine nodes using ancestor attention. The winning path is space, merge, opening parenthesis. The target adds left. Generation continues until an end token or the token limit.</desc>
+  <defs>
+    <style>
+      text { text-anchor:middle; font-family:"Segoe UI",Arial,sans-serif; fill:#f8fbff }
+      .heading { font-size:27px; font-weight:700 }
+      .info { font-size:20px; fill:#c1d3e8 }
+      .token { font-size:21px; font-weight:600 }
+      .pill { fill:#dae8fa }
+      .dark { font-size:24px; font-weight:700; fill:#101b2a }
+      .pool { fill:#20334c; stroke:#517399 }
+      .other { fill:#192d4c; stroke:#8eb5ff; stroke-width:2 }
+      .kept { fill:#123d40; stroke:#57e0cb; stroke-width:3 }
+      .join { fill:none; stroke:#8eb5ff; stroke-width:3; marker-end:url(#blue) }
+      .hit { fill:none; stroke:#57e0cb; stroke-width:4; marker-end:url(#mint) }
+      .warm { fill:#ffad79; font-size:20px; font-weight:600 }
+    </style>
+    <marker id="blue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#8eb5ff" d="M0 0 5 3 0 6Z"/></marker>
+    <marker id="mint" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#57e0cb" d="M0 0 4 2.5 0 5Z"/></marker>
+    <marker id="orange" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#ffad79" d="M0 0 5 3 0 6Z"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="942" rx="26" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <rect x="212" y="25" width="524" height="56" rx="28" class="pill"/>
+  <text x="474" y="61" class="dark">Merge two lists  ·  prefill emits def</text>
+  <path d="M474 81V111" class="join"/>
+  <text x="474" y="143" class="heading">Draft all three positions at once</text>
+  <g>
+    <text x="207" y="183" class="info">Position +1</text>
+    <rect x="88" y="197" width="114" height="36" rx="9" class="pool"/><text x="145" y="222" class="token">space</text>
+    <rect x="212" y="197" width="114" height="36" rx="9" class="pool"/><text x="269" y="222" class="token">.</text>
+    <rect x="88" y="241" width="114" height="36" rx="9" class="pool"/><text x="145" y="266" class="token">]</text>
+    <rect x="212" y="241" width="114" height="36" rx="9" class="pool"/><text x="269" y="266" class="token">newline</text>
+    <text x="474" y="183" class="info">Position +2</text>
+    <rect x="355" y="197" width="114" height="36" rx="9" class="pool"/><text x="412" y="222" class="token">merge</text>
+    <rect x="479" y="197" width="114" height="36" rx="9" class="pool"/><text x="536" y="222" class="token">1</text>
+    <rect x="355" y="241" width="114" height="36" rx="9" class="pool"/><text x="412" y="266" class="token">len</text>
+    <rect x="479" y="241" width="114" height="36" rx="9" class="pool"/><text x="536" y="266" class="token">right</text>
+    <text x="741" y="183" class="info">Position +3</text>
+    <rect x="622" y="197" width="114" height="36" rx="9" class="pool"/><text x="679" y="222" class="token">(</text>
+    <rect x="746" y="197" width="114" height="36" rx="9" class="pool"/><text x="803" y="222" class="token">space</text>
+    <rect x="622" y="241" width="114" height="36" rx="9" class="pool"/><text x="679" y="266" class="token">newline</text>
+    <rect x="746" y="241" width="114" height="36" rx="9" class="pool"/><text x="803" y="266" class="token">:</text>
+  </g>
+  <path d="M207 285V298H741V285M474 285V319" class="join" style="marker-end:none"/>
+  <path d="M474 299V322" class="join"/>
+  <text x="474" y="355" class="heading">Rescore each choice using its ancestors</text>
+  <text x="474" y="383" class="info">Keep three paths per level. Only the space branch survives to level two.</text>
+  <g>
+    <path d="M176 476H202Q214 476 214 464V430Q214 418 226 418H254" class="hit"/>
+    <path d="M176 476H254" class="join"/>
+    <path d="M176 476H202Q214 476 214 488V522Q214 534 226 534H254" class="join"/>
+    <path d="M390 418H505" class="hit"/>
+    <path d="M390 418H440Q452 418 452 430V464Q452 476 464 476H505" class="join"/>
+    <path d="M452 451V522Q452 534 464 534H505" class="join"/>
+    <path d="M641 418H729" class="hit"/>
+    <path d="M641 534H729" class="join"/>
+    <path d="M641 476H729" class="join"/>
+    <rect x="48" y="458" width="128" height="36" rx="9" class="kept"/><text x="112" y="483" class="token">def</text>
+    <rect x="262" y="400" width="128" height="36" rx="9" class="kept"/><text x="326" y="425" class="token">space</text>
+    <rect x="262" y="458" width="128" height="36" rx="9" class="other"/><text x="326" y="483" class="token">newline</text>
+    <rect x="262" y="516" width="128" height="36" rx="9" class="other"/><text x="326" y="541" class="token">]</text>
+    <rect x="513" y="400" width="128" height="36" rx="9" class="kept"/><text x="577" y="425" class="token">merge</text>
+    <rect x="513" y="458" width="128" height="36" rx="9" class="other"/><text x="577" y="483" class="token">right</text>
+    <rect x="513" y="516" width="128" height="36" rx="9" class="other"/><text x="577" y="541" class="token">len</text>
+    <rect x="737" y="400" width="128" height="36" rx="9" class="kept"/><text x="801" y="425" class="token">(</text>
+    <rect x="737" y="458" width="128" height="36" rx="9" class="other"/><text x="801" y="483" class="token">(</text>
+    <rect x="737" y="516" width="128" height="36" rx="9" class="other"/><text x="801" y="541" class="token">(</text>
+  </g>
+  <path d="M474 562V592" class="join"/>
+  <text x="474" y="625" class="heading">Verify every path in one target pass</text>
+  <text x="474" y="654" class="info">Two rows of the attention mask. Filled cells show visible tokens.</text>
+  <g>
+    <text x="79" y="722" class="info">merge (</text>
+    <text x="79" y="754" class="info">right (</text>
+    <text x="162" y="690" class="info">def</text>
+    <rect x="140" y="703" rx="5" width="44" height="23" fill="#57e0cb"/>
+    <rect x="140" y="735" rx="5" width="44" height="23" fill="#8eb5ff"/>
+    <text x="235" y="690" class="info">space</text>
+    <rect x="213" y="703" rx="5" width="44" height="23" fill="#57e0cb"/>
+    <rect x="213" y="735" rx="5" width="44" height="23" fill="#8eb5ff"/>
+    <text x="308" y="690" class="info">merge</text>
+    <rect x="286" y="703" rx="5" width="44" height="23" fill="#57e0cb"/>
+    <rect x="286" y="735" rx="5" width="44" height="23" fill="#304157"/>
+    <text x="381" y="690" class="info">right</text>
+    <rect x="359" y="703" rx="5" width="44" height="23" fill="#304157"/>
+    <rect x="359" y="735" rx="5" width="44" height="23" fill="#8eb5ff"/>
+    <text x="454" y="690" class="info">(</text>
+    <rect x="432" y="703" rx="5" width="44" height="23" fill="#57e0cb"/>
+    <rect x="432" y="735" rx="5" width="44" height="23" fill="#304157"/>
+    <text x="527" y="690" class="info">(</text>
+    <rect x="505" y="703" rx="5" width="44" height="23" fill="#304157"/>
+    <rect x="505" y="735" rx="5" width="44" height="23" fill="#8eb5ff"/>
+    <text x="740" y="696" class="token">Same position,</text>
+    <text x="740" y="726" class="token">different histories</text>
+    <text x="740" y="754" class="info">Sibling tokens stay hidden.</text>
+  </g>
+  <path d="M474 775V805" class="hit"/>
+  <text x="474" y="836" class="heading">Accept three matches and add left</text>
+  <rect x="206" y="859" width="536" height="58" rx="29" class="pill"/>
+  <text x="474" y="896" class="dark">Generated prefix  ·  def merge(left</text>
+  <path d="M742 888H900Q924 888 924 864V123Q924 99 900 99H493" fill="none" stroke="#ffad79" stroke-width="3" stroke-dasharray="8 9" marker-end="url(#orange)"/>
+  <text class="warm" x="831" y="50">If unfinished</text>
+</svg>
